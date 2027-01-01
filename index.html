@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<!-- © 2027 ふえぞう（note: https://note.com/fuezou999）無断転載・改変禁止 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>微分 つまずき診断</title>
+<meta name="description" content="数学IIの微分を10問で診断します。4つから選ぶだけ。計算・接線・増減表・極値・最大最小のうち、どこでつまずいているかが分かります。">
+<!-- X などに リンクを 貼った ときの カード -->
+<meta property="og:title" content="微分 つまずき診断">
+<meta property="og:description" content="4つから選ぶだけ。数学IIの微分、どこでつまずいているかを10問で診断します。">
+<meta property="og:image" content="https://fuezou.github.io/bibun-shindan/ogp.png">
+<meta property="og:url" content="https://fuezou.github.io/bibun-shindan/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  --ink: #1d2433; --sub: #5d6676; --line: #e3e6ec; --bg: #f7f8fa; --card: #fff;
+  --accent: #2f5bd3; --ok: #1f8a4c; --ok-bg: #e8f6ee; --ng: #c8402f; --ng-bg: #fcecea;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font-family: -apple-system, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif; line-height: 1.7; }
+main { max-width: 520px; margin: 0 auto; padding: 20px 16px 32px; }
+[hidden] { display: none !important; }
+h1 { font-size: 26px; line-height: 1.35; margin: 28px 0 6px; letter-spacing: 0.02em; }
+.lead { color: var(--sub); margin: 0 0 22px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 0 0 14px; }
+.how { font-size: 14px; color: var(--sub); }
+.how ol { margin: 6px 0 0; padding-left: 1.4em; }
+.types { font-size: 14px; color: var(--sub); margin: 6px 0 0; padding-left: 0; list-style: none; line-height: 1.8; }
+.foot { margin-top: 28px; font-size: 12px; color: var(--sub); text-align: center; }
+.foot a { color: var(--sub); }
+.bar { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--sub); margin-bottom: 8px; }
+.bar span { white-space: nowrap; }
+.prog { height: 4px; background: var(--line); border-radius: 2px; margin-bottom: 16px; overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.unit { font-size: 13px; color: var(--accent); font-weight: bold; margin: 0 0 4px; }
+.prob { font-size: 17px; line-height: 1.85; padding: 18px 14px; line-break: strict; }
+.prob p { margin: 0; }
+.m { white-space: nowrap; font-family: 'Times New Roman', 'Hiragino Mincho ProN', serif; font-size: 1.12em; }   /* 式は 途中で 改行しない */
+.q { font-weight: bold; margin: 4px 0 10px; }
+.opts { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.opt { min-width: 0; font: inherit; font-size: 16px; text-align: left; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; line-break: strict; }
+.opt.math { font-family: 'Times New Roman', 'Hiragino Mincho ProN', serif; font-size: 19px; white-space: nowrap; }
+.opt:disabled { cursor: default; }
+.opt.ok { border-color: var(--ok); background: var(--ok-bg); }
+.opt.ng { border-color: var(--ng); background: var(--ng-bg); }
+/* 増減表 */
+.zt { border-collapse: collapse; margin: 10px auto 2px; font-family: 'Times New Roman', 'Hiragino Mincho ProN', serif; font-size: 18px; }
+.zt th, .zt td { border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); padding: 4px 0; min-width: 2em; text-align: center; white-space: nowrap; }
+.zt th { border-right: 1.5px solid var(--ink); font-weight: normal; font-style: italic; min-width: 2.4em; }
+.zt tr:first-child th, .zt tr:first-child td { border-top: none; }
+.zt tr:last-child th, .zt tr:last-child td { border-bottom: none; }
+.zt .up { color: #d9730d; } .zt .dn { color: var(--accent); }
+.why { margin-top: 14px; border-left: 4px solid var(--ok); line-break: strict; }
+.why.ng { border-left-color: var(--ng); }
+.why p { margin: 0 0 4px; }
+.why .head { font-weight: bold; }
+.btn { display: block; width: 100%; font: inherit; font-weight: bold; font-size: 16px; padding: 13px; border-radius: 10px; border: none; background: var(--accent); color: #fff; cursor: pointer; text-align: center; text-decoration: none; margin-top: 14px; }
+.btn.sub { background: var(--card); color: var(--accent); border: 1.5px solid var(--accent); }
+.btn.x { background: #111; }
+.start { margin-top: 4px; }
+.score { text-align: center; padding: 22px 16px; }
+.score .big { font-size: 44px; font-weight: bold; line-height: 1.2; }
+.score .big small { font-size: 20px; color: var(--sub); }
+.units { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.units td { padding: 7px 2px; border-bottom: 1px solid var(--line); }
+.units tr:last-child td { border-bottom: none; }
+.units td:nth-child(2), .units td:nth-child(3) { text-align: right; white-space: nowrap; width: 3.2em; }
+.units .weak td { color: var(--ng); font-weight: bold; }
+.cta h2 { font-size: 16px; margin: 0 0 6px; }
+.cta h2.next { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.cta p { margin: 0 0 4px; font-size: 15px; }
+.cta .btn.sub { font-size: 15px; font-weight: normal; text-align: left; margin-top: 8px; }
+.cta .btn { margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <section id="titleScreen">
+    <h1>微分<br>つまずき診断</h1>
+    <p class="lead">4つから選ぶだけ。<br>どこでつまずいているかを、10問で見つけます。</p>
+    <div class="card how">
+      <b>やり方</b>
+      <ol>
+        <li>数学IIの微分の問題が1つ出ます。</li>
+        <li>4つの中から、正しいものを1つ選びます。紙はいりません。</li>
+        <li>10問終わると、弱い所と、そこを読める記事が分かります。</li>
+      </ol>
+      <p style="margin:8px 0 0">出る所（2問ずつ）</p>
+      <ul class="types" id="typeList"></ul>
+    </div>
+    <button class="btn start" id="startBtn">はじめる（10問）</button>
+    <p class="foot">© 2027 ふえぞう　無断転載・改変禁止<br><a href="https://note.com/fuezou999" target="_blank" rel="noopener">note：ふえぞう@さんすう・すうがくトレーナー</a></p>
+  </section>
+
+  <section id="quizScreen" hidden>
+    <div class="bar"><span>微分 つまずき診断</span><span id="count"></span></div>
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="card prob"><p class="unit" id="unit"></p><div id="prob"></div></div>
+    <p class="q" id="ask"></p>
+    <div class="opts" id="opts"></div>
+    <div class="card why" id="why" hidden></div>
+    <button class="btn" id="nextBtn" hidden>次へ</button>
+  </section>
+
+  <section id="resultScreen" hidden>
+    <div class="card score">
+      <div>微分 つまずき診断</div>
+      <div class="big" id="resScore"></div>
+      <div id="resMsg"></div>
+    </div>
+    <div class="card"><b>単元ごとの結果</b><table class="units" id="unitTable"></table></div>
+    <div class="card cta" id="cta"></div>
+    <a class="btn x" id="shareBtn" target="_blank" rel="noopener">結果を X に投稿する</a>
+    <button class="btn sub" id="againBtn">もう一度（ちがう問題）</button>
+    <button class="btn sub" id="topBtn">はじめにもどる</button>
+    <p class="foot">© 2027 ふえぞう　無断転載・改変禁止<br><a href="https://note.com/fuezou999" target="_blank" rel="noopener">note：ふえぞう@さんすう・すうがくトレーナー</a></p>
+  </section>
+</main>
+
+<script id="core">
+// しくみ：5つの 単元（微分ドリル 5本と 同じ）・問題・選択肢・まとめ。
+// 文の 中の 式は $…$ で 囲む（途中で 改行しない）。opts は 先頭が 正しい もの。math: false の 選択肢は 文。
+// table：増減表（x の 段・y′ の 段・y の 段）。art：その 問題を 読み直す 記事の 名前（ARTICLE の キー）
+const BibunCore = (() => {
+  const UNITS = { 1: '微分の計算', 2: '接線', 3: '増減表', 4: '極値', 5: '最大・最小' };
+  const label = u => '①②③④⑤'[u - 1] + ' ' + UNITS[u];
+  const UP = '↗', DN = '↘', D = '…';
+  const POOL = {
+    1: [
+      { text: '$y ＝ x³ − 4x²$ を微分する。', ask: 'y′ はどれ？', opts: ['3x² − 8x', '3x² − 4x', 'x² − 4x', '3x³ − 8x²'], art: 'b6',
+        why: '$x³$ を微分すると $3x²$。$4x²$ は，4 をそのまま残して $x²$ を微分するので $4 × 2x ＝ 8x$。' },
+      { text: '$y ＝ 2x³ ＋ 4x − 7$ を微分する。', ask: 'y′ はどれ？', opts: ['6x² ＋ 4', '6x² ＋ 4 − 7', '2x² ＋ 4', '6x² ＋ 4x'], art: 'b6',
+        why: '$2x³$ は $2 × 3x² ＝ 6x²$。$4x$ は 4。定数の $−7$ は，微分すると 0。' },
+      { text: '$y ＝ −x² ＋ 6x ＋ 1$ を微分する。', ask: 'y′ はどれ？', opts: ['−2x ＋ 6', '−2x ＋ 6 ＋ 1', '−x ＋ 6', '−2x ＋ 6x'], art: 'b6',
+        why: '$−x²$ は $−2x$。$6x$ は 6。定数の 1 は，微分すると 0。' },
+      { text: '$f(x) ＝ x² − 3x$ のとき，$f′(2)$ を求める。微分すると $f′(x) ＝ 2x − 3$ である。', ask: 'f′(2) を求める式はどれ？', opts: ['2 × 2 − 3', '2² − 3 × 2', '2 × 2 − 3 × 2', '2 − 3'], art: 'b4',
+        why: '$f′(2)$ は，$f′(x) ＝ 2x − 3$ の $x$ に 2 を入れた値。もとの $f(x)$ に入れると，$f(2)$ になる。' },
+    ],
+    2: [
+      { text: '$y ＝ x²$ のグラフ上の点 $(3, 9)$ における接線の傾きを求める。微分すると $y′ ＝ 2x$ である。', ask: '傾きを求める式はどれ？', opts: ['2 × 3', '3²', '2 × 9', '9 ÷ 3'], art: 's1',
+        why: '接線の傾きは，$y′$ の $x$ に接点の $x$ 座標を入れた値。接点の $x$ 座標は 3 なので $2 × 3$。' },
+      { text: '$f(x) ＝ x² ＋ 4$ のグラフ上の，$x$ 座標が 3 の点における接線を求める。$f(3) ＝ 13$，$f′(3) ＝ 6$ である。', ask: '接線の方程式はどれ？', opts: ['y − 13 ＝ 6(x − 3)', 'y − 6 ＝ 13(x − 3)', 'y − 3 ＝ 6(x − 13)', 'y − 13 ＝ 3(x − 6)'], art: 's1',
+        why: '公式は $y − f(a) ＝ f′(a)(x − a)$。$a ＝ 3$，$f(a) ＝ 13$，$f′(a) ＝ 6$ を入れる。' },
+      { text: '点 $(0, −4)$ から，$y ＝ x²$ のグラフに接線を引く。点 $(0, −4)$ は，このグラフの上にない。', ask: 'はじめにやることはどれ？', math: false, art: 's2',
+        opts: ['接点の x 座標を a とおく', '(0, −4) を接点として公式に入れる', 'y′ の x に 0 を入れて傾きにする', 'y′ の x に −4 を入れて傾きにする'],
+        why: 'グラフの上にない点は，接点ではない。接点を $(a, a²)$ と自分でおいて接線の式を作り，そのあとで $(0, −4)$ を入れる。' },
+      { text: '$y ＝ x³$ のグラフ上の，$x$ 座標が $−1$ の点における接線の傾きを求める。微分すると $y′ ＝ 3x²$ である。', ask: '傾きを求める式はどれ？', opts: ['3 × (−1)²', '(−1)³', '3 × (−1)', '3 × (−1)³'], art: 's1',
+        why: '接線の傾きは，$y′ ＝ 3x²$ の $x$ に接点の $x$ 座標 $−1$ を入れた値。$(−1)³$ は接点の $y$ 座標。' },
+    ],
+    3: [
+      { text: '$y ＝ x² − 8x ＋ 5$ の増減表を作る。微分すると $y′ ＝ 2x − 8$ である。', ask: '表の x の段に書く数はどれ？', opts: ['4', '8', '−4', '5'], art: 'b7',
+        why: '$x$ の段には，$y′ ＝ 0$ になる $x$ を書く。$2x − 8 ＝ 0$ を解くと $x ＝ 4$。' },
+      { text: '$y′ ＝ 3(x ＋ 2)(x − 2)$ である。$y′ ＝ 0$ になる $x$ は $−2$ と 2。', ask: 'y′ の段は，左からどう並ぶ？', opts: ['＋　0　−　0　＋', '−　0　＋　0　−', '＋　0　＋　0　−', '−　0　−　0　＋'], art: 'b9',
+        why: '$y′$ のグラフは，下に凸の放物線（$x²$ の係数が正）。$−2$ と 2 の間だけ $x$ 軸より下にあるので，＋ 0 − 0 ＋ と並ぶ。' },
+      { text: '$y′ ＝ −2x ＋ 4$ である。$y′ ＝ 0$ になる $x$ は 2。', ask: 'y′ の段は，左からどう並ぶ？', opts: ['＋　0　−', '−　0　＋', '＋　0　＋', '−　0　−'], art: 'b7',
+        why: '$y′$ のグラフは，右下がりの直線。2 より左で $x$ 軸より上（正），右で下（負）になる。' },
+      { text: '$y′ ＝ −3x(x − 2)$ である。$y′ ＝ 0$ になる $x$ は 0 と 2。', ask: 'y′ の段は，左からどう並ぶ？', opts: ['−　0　＋　0　−', '＋　0　−　0　＋', '−　0　−　0　＋', '＋　0　＋　0　−'], art: 'b9',
+        why: '$y′$ のグラフは，上に凸の放物線（$x²$ の係数が負）。0 と 2 の間だけ $x$ 軸より上にあるので，− 0 ＋ 0 − と並ぶ。' },
+    ],
+    4: [
+      { text: 'ある関数の増減表。', table: { x: [D, '−1', D, '2', D], d: ['＋', '0', '−', '0', '＋'], y: [UP, '5', DN, '−4', UP] }, ask: '極大値はどれ？', opts: ['5', '−4', '−1', '2'], art: 'b10',
+        why: '$y′$ の段が ＋ 0 − と並ぶ所が極大。$x ＝ −1$ のときで，極大値は $y$ の段の 5。$−1$ は $x$ の値で，極大値ではない。' },
+      { text: 'ある関数の増減表。', table: { x: [D, '0', D, '3', D], d: ['−', '0', '＋', '0', '−'], y: [DN, '1', UP, '10', DN] }, ask: '極小値はどれ？', opts: ['1', '10', '0', '3'], art: 'b10',
+        why: '$y′$ の段が − 0 ＋ と並ぶ所が極小。$x ＝ 0$ のときで，極小値は $y$ の段の 1。0 は $x$ の値で，極小値ではない。' },
+      { text: 'ある関数の増減表。', table: { x: [D, '1', D], d: ['＋', '0', '＋'], y: [UP, '2', UP] }, ask: 'x ＝ 1 のとき，どれ？', math: false, art: 'b10',
+        opts: ['極値ではない', '極大値 2 をとる', '極小値 2 をとる', '極大値 1 をとる'],
+        why: '$y′ ＝ 0$ でも，その前後で $y′$ の正負が変わらなければ，極値ではない。ここは ＋ 0 ＋ で，ずっと増えている。' },
+      { text: '$f(x) ＝ x³ ＋ ax ＋ b$ が，$x ＝ 1$ で極小値 $−5$ をとる。$a$，$b$ を求めたい。', ask: '立てる式の組はどれ？', art: 'b12',
+        opts: ['f(1) ＝ −5 と f′(1) ＝ 0', 'f(1) ＝ 0 と f′(1) ＝ −5', 'f(−5) ＝ 1 と f′(−5) ＝ 0', 'f(1) ＝ −5 と f′(−5) ＝ 0'],
+        why: '「$x ＝ 1$ で極小値 $−5$」は，2つのことを言っている。$x ＝ 1$ のとき $y ＝ −5$ なので $f(1) ＝ −5$。$x ＝ 1$ で $y′ ＝ 0$ なので $f′(1) ＝ 0$。' },
+    ],
+    5: [
+      { text: '$y ＝ x² − 2x ＋ 2$（$0 ≦ x ≦ 3$）の増減表。', table: { x: ['0', D, '1', D, '3'], d: ['', '−', '0', '＋', ''], y: ['2', DN, '1', UP, '5'] }, ask: '最大値はどれ？', opts: ['5', '2', '1', '3'], art: 'b13',
+        why: '定義域の両端 $x ＝ 0$ と $x ＝ 3$ の $y$ の値をくらべる。2 と 5 で，高いのは 5。3 は $x$ の値で，最大値ではない。' },
+      { text: '$y ＝ −x² ＋ 5$（$−1 ≦ x ≦ 2$）の増減表。', table: { x: ['−1', D, '0', D, '2'], d: ['', '＋', '0', '−', ''], y: ['4', UP, '5', DN, '1'] }, ask: '最小値はどれ？', opts: ['1', '4', '5', '2'], art: 'b13',
+        why: '定義域の両端 $x ＝ −1$ と $x ＝ 2$ の $y$ の値をくらべる。4 と 1 で，低いのは 1。' },
+      { text: '$y ＝ 2x³ − 3x² ＋ 3$（$−1 ≦ x ≦ 2$）の増減表。', table: { x: ['−1', D, '0', D, '1', D, '2'], d: ['', '＋', '0', '−', '0', '＋', ''], y: ['−2', UP, '3', DN, '2', UP, '7'] }, ask: '最大値はどれ？', opts: ['7', '3', '2', '−2'], art: 'b13',
+        why: '極大値は 3 だが，右の端 $x ＝ 2$ の $y$ の値 7 のほうが高い。極大値が最大値とはかぎらないので，両端の高さも見る。' },
+      { text: 'ある関数で，$y′ ＝ 0$ になる $x$ は $−1$ と 3。定義域は $0 ≦ x ≦ 4$ である。', ask: '増減表の x の段に書く数はどれ？', opts: ['0，3，4', '−1，3', '−1，0，3，4', '0，4'], art: 'b13',
+        why: '定義域の両端の 0 と 4 を書く。3 は定義域の中にあるので書く。$−1$ は定義域の外にあるので書かない。' },
+    ],
+  };
+  function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const shuffle = (rng, xs) => { const a = xs.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function build(u, k, rng) {
+    const p = POOL[u][k];
+    return { unit: u, k, text: p.text, table: p.table || null, ask: p.ask, why: p.why, art: p.art, math: p.math !== false,
+      options: shuffle(rng, p.opts.map((x, i) => ({ expr: x, correct: i === 0 }))) };
+  }
+  // 5つの 単元から 2問ずつ（4問の うち 2問）。①→⑤ の 順（習う 順）
+  function makeQuiz(rng) {
+    const qs = [];
+    for (const u of Object.keys(UNITS).map(Number)) shuffle(rng, POOL[u].map((_, k) => k)).slice(0, 2).forEach(k => qs.push(build(u, k, rng)));
+    return qs;
+  }
+  // picks：えらんだ 選択肢が 正しかったか（true / false）
+  function summarize(qs, picks) {
+    const units = {};
+    for (const u of Object.keys(UNITS).map(Number)) units[u] = { ok: 0, total: 0, arts: [] };
+    qs.forEach((q, i) => { const r = units[q.unit]; r.total++; if (picks[i]) r.ok++; else if (!r.arts.includes(q.art)) r.arts.push(q.art); });
+    const weak = Object.keys(units).map(Number).filter(u => units[u].ok < units[u].total);
+    return { score: picks.filter(Boolean).length, total: qs.length, units, weak };
+  }
+  return { UNITS, label, POOL, build, makeQuiz, summarize, mulberry32 };
+})();
+</script>
+
+<script>
+const C = BibunCore;
+const NOTE = 'https://note.com/fuezou999/';
+const URLS = { app: 'https://fuezou.github.io/bibun-shindan/', set: NOTE + 'm/mba84aef2d917' };
+// 読み直す 記事（無料）
+const ARTICLE = {
+  b4: ['nfae058c15148', '導関数 f′(x)、微分係数 f′(a) と何が違いますか'],
+  b6: ['nf3a1dce627e1', '定義の式を書かずに微分するには、どうしますか'],
+  s1: ['na29dff8a6015', '接線の方程式、公式に何を入れるか迷っていませんか'],
+  s2: ['n20c85724361b', '接線の方程式、問題文の点をそのまま公式に入れていませんか'],
+  b7: ['ne0f9a4fb4f39', '増減表、どこから書き始めますか'],
+  b9: ['n66489e7b3e6f', '3次関数の増減表は、2次関数と何が変わりますか'],
+  b10: ['n03d9d585e163', '極大・極小は、どう見分けますか'],
+  b12: ['n3382cf6664ee', '極小値が分かっているとき、a と b はどう求めますか'],
+  b13: ['naa07a978f183', '定義域があるとき、最大値・最小値はどう求めますか'],
+};
+// 単元ごとの ドリル（20問・100円）
+const DRILL = {
+  1: ['n81dfecc7f642', '微分の計算ドリル 20問'], 2: ['n2593a0495c1b', '接線ドリル 20問'], 3: ['n6629a5631ea9', '増減表ドリル 20問'],
+  4: ['n2feebce7a939', '極値ドリル 20問'], 5: ['n372c9f182ac4', '最大・最小ドリル 20問'],
+};
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// 文の 中の $…$ を、途中で 改行しない 式に
+const rich = t => esc(t).replace(/\$([^$]+)\$/g, '<span class="m">$1</span>');
+function tableHTML(t) {
+  const cell = c => c === '↗' ? '<td class="up">↗</td>' : c === '↘' ? '<td class="dn">↘</td>' : '<td>' + (c === '…' ? '⋯' : esc(c)) + '</td>';   // 「…」は ますの まん中の 高さに
+  const row = (h, cs) => '<tr><th>' + h + '</th>' + cs.map(cell).join('') + '</tr>';
+  return '<table class="zt">' + row('x', t.x) + row('y′', t.d) + row('y', t.y) + '</table>';
+}
+const state = { qs: [], i: 0, picks: [], answered: false };
+const rng = C.mulberry32((Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0);
+
+function show(id) { ['titleScreen', 'quizScreen', 'resultScreen'].forEach(s => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+function start() {
+  Object.assign(state, { qs: C.makeQuiz(rng), i: 0, picks: [], answered: false });
+  show('quizScreen');
+  render();
+}
+// 式の 選択肢が 入らない ときは 文字を 小さく（12px まで）
+function fitOpts() {
+  [...$('opts').children].forEach(b => {
+    b.style.fontSize = '';
+    let f = parseFloat(getComputedStyle(b).fontSize);
+    while (b.scrollWidth > b.clientWidth + 1 && f > 12) { f -= 1; b.style.fontSize = f + 'px'; }
+    if (b.scrollWidth > b.clientWidth + 1) b.style.whiteSpace = 'normal';
+  });
+  // 増減表が 入らない ときは 表の 文字を 小さく（ますの 幅も いっしょに 縮む。10px まで）
+  const t = $('prob').querySelector('.zt');
+  if (t) { t.style.fontSize = ''; let f = parseFloat(getComputedStyle(t).fontSize); const W = $('prob').clientWidth;
+    while (t.offsetWidth > W && f > 10) { f -= 0.5; t.style.fontSize = f + 'px'; } }
+}
+window.addEventListener('resize', () => { if (!$('quizScreen').hidden) fitOpts(); });
+function render() {
+  const q = state.qs[state.i];
+  state.answered = false;
+  $('count').textContent = (state.i + 1) + ' / ' + state.qs.length;
+  $('progBar').style.width = (state.i / state.qs.length * 100) + '%';
+  $('unit').textContent = C.label(q.unit);
+  $('prob').innerHTML = '<p>' + rich(q.text) + '</p>' + (q.table ? tableHTML(q.table) : '');
+  $('ask').textContent = q.ask;
+  $('opts').innerHTML = '';
+  q.options.forEach((o, k) => {
+    const b = document.createElement('button');
+    b.className = 'opt' + (q.math ? ' math' : ''); b.textContent = o.expr;
+    b.addEventListener('click', () => answer(k));
+    $('opts').appendChild(b);
+  });
+  $('why').hidden = true; $('nextBtn').hidden = true;
+  fitOpts();
+}
+function answer(k) {
+  if (state.answered) return;
+  state.answered = true;
+  const q = state.qs[state.i], o = q.options[k];
+  state.picks.push(o.correct);
+  [...$('opts').children].forEach((b, j) => {
+    b.disabled = true;
+    if (q.options[j].correct) b.classList.add('ok');
+    else if (j === k) b.classList.add('ng');
+  });
+  const why = $('why');
+  why.className = 'card why' + (o.correct ? '' : ' ng');
+  why.innerHTML = '<p class="head">' + (o.correct ? '○ 正解' : '× ちがいます。正しいのは緑のもの') + '</p><p>' + rich(q.why) + '</p>';
+  why.hidden = false;
+  $('nextBtn').textContent = state.i + 1 < state.qs.length ? '次へ' : '結果を見る';
+  $('nextBtn').hidden = false;
+  $('progBar').style.width = ((state.i + 1) / state.qs.length * 100) + '%';
+}
+function next() {
+  if (!state.answered) return;
+  if (++state.i < state.qs.length) render(); else result();
+}
+function result() {
+  const r = C.summarize(state.qs, state.picks);
+  $('resScore').innerHTML = r.score + '<small> / ' + r.total + '</small>';
+  $('resMsg').textContent = r.score === r.total ? '全問正解です。5つとも、よくできています。' : r.weak.length <= 2 ? 'あと少しです。赤い単元を読み直しましょう。' : '赤い単元を、上から順に読み直しましょう。';
+  $('unitTable').innerHTML = Object.keys(C.UNITS).map(Number).map(u => { const x = r.units[u], w = x.ok < x.total;
+    return '<tr' + (w ? ' class="weak"' : '') + '><td>' + C.label(u) + '</td><td>' + x.ok + ' / ' + x.total + '</td><td>' + (w ? '弱い' : '○') + '</td></tr>'; }).join('');
+  $('cta').innerHTML = ctaHTML(r);
+  const text = '微分 つまずき診断 ' + r.score + '/' + r.total + ' でした';
+  $('shareBtn').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(URLS.app) + '&hashtags=' + encodeURIComponent('微分,高校数学');
+  show('resultScreen');
+}
+// 案内：弱い 単元ごとに、まちがえた 問題の 記事（無料）→ その 単元の ドリル。弱い 単元が 3つ 以上なら 5本セットも
+function ctaHTML(r) {
+  const a = (cls, href, t) => '<a class="' + cls + '" href="' + NOTE + href + '" target="_blank" rel="noopener">' + esc(t) + '</a>';
+  if (!r.weak.length) return '<h2>もっと練習するなら</h2><p>5つの単元を，20問ずつ練習できるドリルがあります。</p>' + a('btn', 'm/mba84aef2d917', '微分ドリル 5本セット（全100問・300円）');
+  let h = '';
+  r.weak.forEach((u, i) => {
+    h += '<h2' + (i ? ' class="next"' : '') + '>' + C.label(u) + '</h2><p>まず記事を読みます（無料）。</p>' +
+      r.units[u].arts.map(k => a('btn sub', 'n/' + ARTICLE[k][0], ARTICLE[k][1])).join('') +
+      '<p style="margin-top:10px">読んだら，手を動かして練習します。</p>' + a('btn', 'n/' + DRILL[u][0], DRILL[u][1] + '（100円）');
+  });
+  if (r.weak.length >= 3) h += '<h2 class="next">まとめて練習するなら</h2><p>ドリルは全部で5本あります。3本買うのと同じ値段で，5本そろいます。</p>' + a('btn', 'm/mba84aef2d917', '微分ドリル 5本セット（全100問・300円）');
+  return h;
+}
+
+$('typeList').innerHTML = Object.keys(C.UNITS).map(u => '<li>' + C.label(+u) + '</li>').join('');
+$('startBtn').addEventListener('click', start);
+$('nextBtn').addEventListener('click', next);
+$('againBtn').addEventListener('click', start);
+$('topBtn').addEventListener('click', () => show('titleScreen'));
+</script>
+</body>
+</html>
