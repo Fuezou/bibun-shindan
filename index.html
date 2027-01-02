@@ -212,7 +212,7 @@ const BibunCore = (() => {
 <script>
 const C = BibunCore;
 const NOTE = 'https://note.com/fuezou999/';
-const URLS = { app: 'https://fuezou.github.io/bibun-shindan/', set: NOTE + 'm/mba84aef2d917' };
+const URLS = { app: 'https://fuezou.github.io/bibun-shindan/' };
 // 読み直す 記事（無料）
 const ARTICLE = {
   b4: ['nfae058c15148', '導関数 f′(x)、微分係数 f′(a) と何が違いますか'],
@@ -308,16 +308,15 @@ function result() {
   $('shareBtn').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(URLS.app) + '&hashtags=' + encodeURIComponent('微分,高校数学');
   show('resultScreen');
 }
-// 案内：弱い 単元ごとに、まちがえた 問題の 記事（無料）。単元ごとの ドリルへは 記事の 中から 行く（先生 2027-01-02「まず記事に飛ばしといた方がいい」「5本セットは置いてあってもいい」）。セットは 弱い 単元が 3つ 以上か 全問正解の とき
+// 案内：弱い 単元ごとに、まちがえた 問題の 記事（無料）。単元ごとの ドリルへは 記事の 中から 行く（先生 2027-01-02「まず記事に飛ばしといた方がいい」→「やっぱドリルの5本セットもいらない。診断して記事に飛んでもらうだけ」）。ドリル・セット・値段は 出さない。全問正解は 無料の マガジン
 function ctaHTML(r) {
   const a = (cls, href, t) => '<a class="' + cls + '" href="' + NOTE + href + '" target="_blank" rel="noopener">' + esc(t) + '</a>';
-  if (!r.weak.length) return '<h2>もっと練習するなら</h2><p>5つの単元を，20問ずつ練習できるドリルがあります。</p>' + a('btn', 'm/mba84aef2d917', '微分ドリル 5本セット（全100問・300円）');
+  if (!r.weak.length) return '<h2>続きを読むなら</h2><p>微分の記事を，はじめて学ぶ順に並べてあります（無料）。</p>' + a('btn sub', 'm/mad12d7912596', '数学II 微分を、はじめから順に');
   let h = '';
   r.weak.forEach((u, i) => {
     h += '<h2' + (i ? ' class="next"' : '') + '>' + C.label(u) + '</h2><p>この記事を読みます（無料）。</p>' +
       r.units[u].arts.map(k => a('btn sub', 'n/' + ARTICLE[k][0], ARTICLE[k][1])).join('');
   });
-  if (r.weak.length >= 3) h += '<h2 class="next">まとめて練習するなら</h2><p>5つの単元を，20問ずつ練習できるドリルがあります。</p>' + a('btn', 'm/mba84aef2d917', '微分ドリル 5本セット（全100問・300円）');
   return h;
 }
 
